@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var u = [
+        [10, 20, 30],
+        [70, 80, 807],
+        [11, 12, 34],
+        [56, 78, 90],
+      ];
+
+      const changeArr = (arr) => {
+        return arr[0].map((_, idx) => arr.map((row) => row[idx]));
+      };
+
+      var result1 = {};
+      u.map((i, idx) => {
+        result1["a_" + (idx + 1)] = i.reduce((a, b) => a + b, 0);
+      });
+      console.log(result1);
+
+      //   for (let i = 0; i < u[0].length; i++) {}
+      const result2 = {};
+      u[0].forEach((_, i) => {
+        const sum = u.reduce((acc, row) => acc + row[i], 0);
+        result2[`a_${i + 1}`] = sum;
+      });
+      console.log(result2);
+
+      const result3 = Object.fromEntries(
+        u[0].map((_, i) => [
+          `a_${i + 1}`,
+          u.reduce((sum, row) => sum + row[i], 0),
+        ])
+      );
+
+      console.log(result3);
+    </script>
+  </body>
+</html>

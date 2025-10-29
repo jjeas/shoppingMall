@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const u = (k) => {
+        return k(3);
+      };
+
+      console.log(u((i) => i * 5));
+
+      const z = ({ r, tt }) => {
+        const { q } = r;
+        var m = "";
+        for (const k of q) {
+          m += k.substring(2);
+          m += tt(m);
+        }
+        return m;
+      };
+
+      const st = {
+        r: { q: ["바보가", "멍충나", "멍게다"] },
+        tt: (i) => i + "입니다",
+      };
+
+      var result = z(st);
+      console.log(result);
+    </script>
+  </body>
+</html>

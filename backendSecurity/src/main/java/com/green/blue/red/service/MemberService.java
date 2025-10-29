@@ -1,0 +1,24 @@
+package com.green.blue.red.service;
+
+import com.green.blue.red.domain.Member;
+import com.green.blue.red.dto.MemberDTO;
+import com.green.blue.red.dto.MemberModifyDTO;
+import org.springframework.transaction.annotation.Transactional;
+
+@Transactional
+public interface MemberService {
+
+    MemberDTO getKakaoMember(String accessToken);
+    void modifyMember(MemberModifyDTO memberModifyDTO);
+
+    default MemberDTO entityToDTO(Member member){
+        MemberDTO dto = new MemberDTO(
+                member.getEmail(),
+                member.getPw(),
+                member.getNickname(),
+                member.isSocial(),
+                member.getMemberRoleList().stream().map(i->i.name()).toList()
+        );
+        return dto;
+    }
+}

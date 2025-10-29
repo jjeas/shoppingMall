@@ -1,0 +1,16 @@
+import React from "react";
+import ReadComponent from "../../components/products/ReadComponent";
+import { useParams } from "react-router-dom";
+
+const ReadPage = () => {
+  const { pno } = useParams();
+  console.log("pageRead pno:", pno);
+  return (
+    <div className="p-4 w-full bg-white">
+      <div className="text-3xl font-extrabold">ReadPage</div>
+      <ReadComponent pno={pno} />
+    </div>
+  );
+};
+
+export default ReadPage;

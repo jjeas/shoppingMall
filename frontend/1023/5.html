@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var u = [
+        [10, 20, 30],
+        [70, 80, 807],
+        [11, 12, 34],
+        [56, 78, 90],
+      ];
+
+      const final_result = { a_0: 0, a_1: 0, a_2: 0 };
+      u.forEach((i) => {
+        [0, 1, 2].forEach((k) => {
+          final_result["a_" + k] += i[k];
+        });
+      });
+      console.log(final_result);
+    </script>
+  </body>
+</html>

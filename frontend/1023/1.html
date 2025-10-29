@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const sumWord = (arr, str) => {
+        var a = [];
+        for (let i = 0; i < arr.length; i++) {
+          a.push(str[i] + arr[i]);
+        }
+        return a;
+      };
+
+      const sumWord2 = (arr, str) => {
+        return str + arr;
+      };
+
+      var arr = [1, 2, 3, 4, 5];
+      var str = ["사랑", "믿음", "증오", "갈증", "보람"];
+
+      var st = sumWord(arr, str);
+      console.log(st);
+
+      var zz = [];
+      var zz1 = [];
+      for (let i = 0; i < arr.length; i++) {
+        zz.push(str[i] + arr[i]);
+        zz1.push(sumWord2(arr[i], str[i]));
+      }
+      console.log(zz);
+      console.log(zz1);
+
+      var result = arr.map((i, idx) => str[idx] + i);
+      console.log(result);
+
+      result.map((i) => i.slice(-1));
+
+      var ziazia = [
+        {
+          a: [131, 234, 456, 678],
+          b: ["사랑5", "합니다바보8", "감다합니다귀8", "오만마징가다5"],
+        },
+        {
+          a: [121, 231, 46, 998],
+          b: ["증오2", "합니다입니다8", "감다합니다람쥐1", "오만마징가아자9"],
+        },
+        {
+          a: [31, 46, 264, 182],
+          b: ["핫둘3", "합니다등등1", "감다합니다람쥐8", "꼬리7"],
+        },
+        {
+          a: [187, 24, 87, 168],
+          b: ["사랑하이5", "합니다입니다2", "감다합니다람쥐5", "도토리3"],
+        },
+      ];
+
+      const changeArr = (arr) => {};
+
+      const strSlice = (data) => data.substring(0, data.length - 1);
+      const intSlice = (data) => Number(data.substring(data.length - 1));
+
+      var result = {};
+      ziazia.forEach((i, idx) => {
+        result["a_" + (idx + 1)] = i.a.reduce((i, j) => i + j, 0);
+        result["b_" + (idx + 1) + "결합"] = i.b
+          .map((i) => strSlice(i))
+          .reduce((i, j) => i + j, "");
+        result["b_" + (idx + 1) + "합계"] = i.b
+          .map((i) => intSlice(i))
+          .reduce((i, j) => i + j, 0);
+      });
+
+      console.log(result);
+    </script>
+  </body>
+</html>
